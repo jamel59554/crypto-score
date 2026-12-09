@@ -17,7 +17,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "ingest:once": "tsx --env-file-if-exists=.env src/features/ingestion/cli/run-once.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
