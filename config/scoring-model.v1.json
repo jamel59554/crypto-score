@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "maxQualitativeShare": 0.35,
+  "provisionalCoverageThreshold": 0.6,
+  "scores": {
+    "reliability": {
+      "traction": 0.3,
+      "security": 0.25,
+      "decentralization": 0.2,
+      "tokenomics": 0.15,
+      "currentDevHealth": 0.1
+    },
+    "brightFuture": {
+      "rdVelocity": 0.3,
+      "ecosystemAdoption": 0.25,
+      "innovation": 0.2,
+      "marketPositioning": 0.15,
+      "communitySignal": 0.1
+    }
+  }
+}
