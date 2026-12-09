@@ -10,7 +10,7 @@ Plateforme d'analyse fondamentale et technologique des cryptomonnaies. Chaque pr
 ## Architecture (Architecture Relationnelle)
 
 - `src/app/` : routes Next.js (pages + API). Minces : elles délèguent aux features.
-- `src/core/` : logique transverse — config validée (Zod), client DB + schéma Drizzle, types de base, constantes, sécurité.
+- `src/core/` : logique transverse — config validée (Zod), client DB + schéma Drizzle, client HTTP, types de base, constantes, sécurité (limiteur de débit).
 - `src/features/<domaine>/` : une feature autonome par domaine. API publique uniquement via `index.ts`.
 - `src/utilities/` : fonctions pures et helpers techniques, sans effet de bord ni accès DB.
 - `docs/` : documentation technique (`architecture.md`, `scoring-methodology.md`).
@@ -39,5 +39,9 @@ Une feature n'importe une autre feature que via `@/features/<nom>` (son `index.t
 | `pnpm test`                            | Tests Vitest                            |
 | `pnpm format`                          | Prettier                                |
 | `pnpm db:generate` / `pnpm db:migrate` | Migrations Drizzle                      |
+| `pnpm ingest:once`                     | Collecte complète manuelle              |
 
 Variables d'environnement : voir `.env.example`.
+
+Tests d'intégration : ils s'exécutent seulement si `TEST_DATABASE_URL` pointe vers une base PostgreSQL jetable
+(elle est vidée à chaque passage).
